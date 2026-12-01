@@ -1,0 +1,6 @@
+test_id,name,formula,risk_level
+LK-01,naive_vlookup,"=VLOOKUP(A2, Sheet2!A:D, 3)",CRITICAL
+LK-02,exact_vlookup,"=VLOOKUP(A2, Sheet2!$A$1:$D$500, 3, FALSE)",SAFE
+LK-03,unanchored_vlookup,"=VLOOKUP(A2, Sheet2!A1:D500, 3, 0)",WARNING
+LK-04,modern_xlookup,"=XLOOKUP(A2, Sheet2!$A$2:$A$500, Sheet2!$C$2:$C$500, "N/A")",SAFE
+LK-05,approximate_vlookup,"=VLOOKUP(A2, Rates!$A$1:$C$50, 2, TRUE)",INTENTIONAL_APPROXIMATE

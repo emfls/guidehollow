@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
-<title id="title">Five-part prompt framework loop: Role, Inputs, Constraints, Output format, Verification check</title>
+<title id="title">Five-part prompt framework: Goal, Inputs, Boundaries, Format, and Human verification</title>
 <desc id="desc">Diagram showing how separating verified inputs from task constraints and expected output schema prevents unsupported assumptions in structured prompts.</desc>
 <rect width="1200" height="460" rx="24" fill="#edf6f0"/>
 <text x="52" y="64" fill="#173d34" font-size="30" font-family="Arial,sans-serif" font-weight="700">Five-part prompt structure: separate inputs from constraints</text>
