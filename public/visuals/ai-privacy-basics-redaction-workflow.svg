@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Everyday AI privacy redaction steps before sending a prompt</title>
+<desc id="desc">Four-step workflow to strip personal identifiers, check account privacy settings, paste cleaned context, and review output safely.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="29" font-family="Arial,sans-serif" font-weight="700">Redact before you prompt: a four-step everyday privacy routine</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">Remove personal names, account numbers, and private links locally before pasting notes into any AI chat.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="64" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Strip PII</text>
+<text x="64" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Remove full names</text>
+<text x="64" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Mask emails &amp; phones</text>
+<text x="64" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Use neutral labels</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="348" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. Replace IDs</text>
+<text x="348" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Swap order numbers</text>
+<text x="348" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Remove secret tokens</text>
+<text x="348" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">Keep structure only</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Check Mode</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Verify training opt-out</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Use temporary chat</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Limit link sharing</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Re-insert</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Paste draft locally</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Restore real names</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Send after review</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Everyday personal privacy workflow for safer AI drafting and summarization.</text>
+</svg>

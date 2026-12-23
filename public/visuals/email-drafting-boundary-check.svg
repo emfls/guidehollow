@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Boundary check for AI-assisted workplace email drafting</title>
+<desc id="desc">Workflow showing how to supply exact facts, lock dates and promises, avoid unintended commitments, and verify before sending.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="29" font-family="Arial,sans-serif" font-weight="700">Draft clearer workplace emails without inventing commitments</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">Keep dates, approvals, and open questions locked so a polite rewrite never promises something unapproved.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="64" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Raw Notes</text>
+<text x="64" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Decision &amp; recipient</text>
+<text x="64" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Open questions list</text>
+<text x="64" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Facts only</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="348" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. Tone &amp; Limit</text>
+<text x="348" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Concise &amp; direct</text>
+<text x="348" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">No new promises</text>
+<text x="348" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">Keep dates verbatim</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Diff Check</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Compare times &amp; names</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Verify attachments</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Check reply ask</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Send Ready</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Human final read</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Remove placeholders</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Clear next step</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Practical email drafting guardrails to preserve accuracy alongside clear tone.</text>
+</svg>

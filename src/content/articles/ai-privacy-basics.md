@@ -149,7 +149,7 @@ Settings can differ by workspace and account. If you use an organizational accou
 
 A prompt is only one place information can travel. Shared conversation links, copied text, downloaded files, browser extensions, screenshots, and collaborators can all change who can see the material. Inspect a generated document before forwarding it; the assistant may have preserved details you meant to remove.
 
-On GuideHollow, all four free browser tools process your entered information locally. The Source Claim Verifier downloads public fictional teaching files, but does not upload your answers. Search terms appear in URLs, and public GitHub issues are public. Those details are explained in our [Privacy Policy](/privacy-policy/). Local processing does not protect against someone with access to your device or clipboard.
+On GuideHollow, all five free browser tools process your entered information locally. The Source Claim Verifier downloads public fictional teaching files, but does not upload your answers. Search terms appear in URLs, and public GitHub issues are public. Those details are explained in our [Privacy Policy](/privacy-policy/). Local processing does not protect against someone with access to your device or clipboard.
 
 ## If you already shared something sensitive
 

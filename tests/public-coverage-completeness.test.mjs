@@ -8,7 +8,7 @@ import {
 } from '../scripts/verify-public-coverage.mjs';
 
 const tooling=['/tools/ai-prompt-builder/','/tools/ai-response-checklist/','/tools/weighted-price-checker/','/tools/claim-checker/','/tools/cron-schedule-verifier/'];
-const standard=['/','/guides/','/ai-tools/','/prompts/','/troubleshooting/','/tools/',
+const standard=['/','/guides/','/ai-tools/','/prompts/','/troubleshooting/','/tools/','/site-directory/',
   '/about/','/contact/','/privacy-policy/','/terms/','/editorial-policy/','/evidence/',...tooling];
 const sourceTime=new Date('2026-11-04T06:00:00Z');
 const expectedHtml=path=>'<!doctype html><html lang="en-US"><head>'+

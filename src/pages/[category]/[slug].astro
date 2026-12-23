@@ -51,6 +51,66 @@ const visualBySlug: Record<string,{ src:string; alt:string; caption:string }> = 
     alt: 'Transition from an overloaded conversation to a fresh chat via a human-checked handoff summary.',
     caption: 'Compact human-checked handoffs preserve core rules when starting a clean session. Original workflow diagram.',
   },
+  'chatgpt-vs-claude-vs-gemini-practical-workflow-comparison': {
+    src: '/visuals/chatgpt-claude-gemini-workflow-matrix.svg',
+    alt: 'Four-column workflow decision guide comparing ChatGPT, Claude, Gemini, and mandatory human verification.',
+    caption: 'Choose an AI assistant by where your files live and what review step your task demands. Original workflow diagram.',
+  },
+  'ai-data-privacy-checklist-for-small-businesses-and-teams': {
+    src: '/visuals/team-ai-data-privacy-redaction-tiers.svg',
+    alt: 'Three-tier AI data privacy classification separating public data, redacted drafts, restricted secrets, and account controls.',
+    caption: 'Classify workplace data into Green, Amber, and Red tiers before pasting notes into any AI chat. Original editorial diagram.',
+  },
+  'business-writing-ai-prompts-reports-proposals-meeting-notes': {
+    src: '/visuals/workplace-ai-prompt-template-architecture.svg',
+    alt: 'Four-block workplace prompt template architecture separating context, verified facts, guardrails, and output shape.',
+    caption: 'Separating verified notes from formatting constraints keeps workplace drafts clear and accurate. Original prompt diagram.',
+  },
+  'why-ai-hallucinates-citations-and-how-to-fact-check-fast': {
+    src: '/visuals/five-minute-ai-citation-fact-check-loop.svg',
+    alt: 'Five-minute AI citation audit process from isolating risky claims to opening primary sources and repairing errors.',
+    caption: 'Verify high-risk claims directly on primary domains before citing any link, statistic, or quote. Original editorial diagram.',
+  },
+  'ai-privacy-basics': {
+    src: '/visuals/ai-privacy-basics-redaction-workflow.svg',
+    alt: 'Four-step everyday privacy redaction workflow before sending a prompt to an AI assistant.',
+    caption: 'Strip personal identifiers locally, check account settings, and restore real names only after drafting. Original privacy diagram.',
+  },
+  'how-to-summarize-long-documents-with-ai': {
+    src: '/visuals/document-summary-omission-audit.svg',
+    alt: 'Four-stage document summary audit comparing source sections, numbers, exceptions, and final output.',
+    caption: 'Audit long-document summaries section by section to catch dropped exceptions, dates, and caps. Original editorial diagram.',
+  },
+  'how-to-draft-emails-with-ai': {
+    src: '/visuals/email-drafting-boundary-check.svg',
+    alt: 'Four-step workplace email drafting check keeping approved dates, facts, and open questions intact.',
+    caption: 'Supply exact verified facts and diff dates and promises before sending any AI-assisted email. Original workflow diagram.',
+  },
+  'how-to-use-ai-for-spreadsheet-tasks': {
+    src: '/visuals/spreadsheet-formula-verification-loop.svg',
+    alt: 'Four-step spreadsheet formula audit covering cell ranges, blank and text traps, manual checks, and rollout.',
+    caption: 'Test AI-suggested formulas on edge-case sample rows before applying them across a full workbook. Original verification diagram.',
+  },
+  'verify-ai-weighted-average-price-spreadsheet': {
+    src: '/visuals/weighted-average-vs-simple-mean.svg',
+    alt: 'Comparison between revenue divided by total units sold and an unweighted simple average of listed prices.',
+    caption: 'Weighted average divides total revenue by total sold units so rare SKUs never skew pricing KPIs. Original arithmetic diagram.',
+  },
+  'chatgpt-projects-recurring-work-setup': {
+    src: '/visuals/chatgpt-projects-memory-boundaries.svg',
+    alt: 'Four-step ChatGPT Projects layout separating approved reference files, concise instructions, thread scope, and privacy audits.',
+    caption: 'Separate frozen reference documents from rough drafts to prevent stale assumptions in recurring workspaces. Original workflow diagram.',
+  },
+  'notebooklm-source-checked-study-guide': {
+    src: '/visuals/notebooklm-source-grounding-flow.svg',
+    alt: 'Four-step NotebookLM source-grounding flow from clean uploads to clicking inline citations and exporting verified study notes.',
+    caption: 'Curate clean final files and click inline citations directly to confirm surrounding context. Original study-workflow diagram.',
+  },
+  'api-key-pasted-into-chatgpt-incident-response': {
+    src: '/visuals/api-key-exposure-containment-steps.svg',
+    alt: 'Four-step API key leak containment order starting with immediate issuer revocation before rotation, log audit, and chat cleanup.',
+    caption: 'Revoke and rotate exposed credentials at the provider console immediately; deleting the chat comes last. Original security diagram.',
+  },
 };
 const visual = visualBySlug[post.data.slug];
 const { Content, headings } = await render(post);

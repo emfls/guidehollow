@@ -9,7 +9,7 @@ import {site} from '../src/config.ts';
 import {browserTools} from '../src/lib/tools.ts';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const TOOLS=browserTools.map(tool=>tool.url);
-const REQUIRED=['/','/guides/','/ai-tools/','/prompts/','/troubleshooting/','/tools/','/about/','/contact/','/privacy-policy/','/terms/','/editorial-policy/','/evidence/',...TOOLS];
+const REQUIRED=['/','/guides/','/ai-tools/','/prompts/','/troubleshooting/','/tools/','/site-directory/','/about/','/contact/','/privacy-policy/','/terms/','/editorial-policy/','/evidence/',...TOOLS];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function walk(dir) {
   const entries=await readdir(dir,{withFileTypes:true});

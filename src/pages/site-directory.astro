@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { publishedArticles, articleUrl, displayDate } from '../lib/content';
+import { categories } from '../config';
+import { browserTools } from '../lib/tools';
+
+const posts = await publishedArticles();
+const byCategory = categories
+  .filter(c => c.slug !== 'tools')
+  .map(c => ({
+    category: c,
+    items: posts.filter(p => p.data.category === c.slug),
+  }));
+---
+<Base
+  title="Complete Site Directory"
+  description="Browse every GuideHollow AI guide, prompt template, troubleshooting checklist, free browser tool, and editorial reference page in one organized directory."
+  breadcrumbs={[{ name: 'Site Directory', url: '/site-directory/' }]}
+>
+  <header class="page-heading">
+    <p class="eyebrow mint">/ directory</p>
+    <h1>All Guides &amp; Tools</h1>
+    <p>Every published guide ({posts.length} total), all {browserTools.length} free browser utilities, and our editorial reference pages organized by topic.</p>
+  </header>
+
+  <section class="section prose info-content" aria-labelledby="dir-tools">
+    <h2 id="dir-tools">Free Browser Tools ({browserTools.length})</h2>
+    <ul>
+      {browserTools.map(tool => (
+        <li>
+          <a href={tool.url}><strong>{tool.title}</strong></a> — {tool.description}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {byCategory.map(({ category, items }) => (
+    <section class="section prose info-content" aria-labelledby={`dir-${category.slug}`}>
+      <h2 id={`dir-${category.slug}`}>
+        <a href={`/${category.slug}/`}>{category.name}</a> ({items.length})
+      </h2>
+      <p class="small muted">{category.description}</p>
+      <ul>
+        {items.map(post => (
+          <li>
+            <a href={articleUrl(post)}>{post.data.title}</a>
+            <span class="small muted"> — updated {displayDate(post.data.updatedDate)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="section prose info-content" aria-labelledby="dir-trust">
+    <h2 id="dir-trust">Editorial Standards &amp; Legal Information</h2>
+    <ul>
+      <li><a href="/about/">About GuideHollow</a> — mission, editorial team standards, and publishing transparency.</li>
+      <li><a href="/editorial-policy/">Editorial Policy</a> — primary documentation checks, review methods, and independence.</li>
+      <li><a href="/evidence/">Evidence Library</a> — downloadable CSV, TSV, PDF, and XLSX practice datasets.</li>
+      <li><a href="/privacy-policy/">Privacy Policy</a> — browser-local tool privacy, cookies, and Google AdSense disclosures.</li>
+      <li><a href="/terms/">Terms of Use</a> — reuse rights, educational boundaries, and responsibilities.</li>
+      <li><a href="/contact/">Contact GuideHollow</a> — direct email and public correction tracker.</li>
+    </ul>
+  </section>
+</Base>

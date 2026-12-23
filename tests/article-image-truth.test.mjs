@@ -11,7 +11,7 @@ test('published article schema only uses real in-article diagrams, not a sitewid
   assert(article.includes('<img src={visual.src} alt={visual.alt}'),'Schema image must correspond to visible article content');
   assert(article.includes("'what-is-generative-ai':"));
   assert(article.includes("'extract-meeting-action-items-with-ai':"));
-  assert.equal((article.match(/src: '\/visuals\//g)||[]).length,8,'Eight original illustrated topics are supplied across categories');
+  assert.equal((article.match(/src: '\/visuals\//g)||[]).length,20,'Twenty original illustrated topics are supplied across categories');
   for(const file of [
     'first-ai-task-source-check.svg',
     'meeting-notes-approval-boundary.svg',
@@ -21,6 +21,18 @@ test('published article schema only uses real in-article diagrams, not a sitewid
     'getting-started-two-turn-verification.svg',
     'wrong-answer-three-way-triage.svg',
     'context-limit-handoff-packet.svg',
+    'chatgpt-claude-gemini-workflow-matrix.svg',
+    'team-ai-data-privacy-redaction-tiers.svg',
+    'workplace-ai-prompt-template-architecture.svg',
+    'five-minute-ai-citation-fact-check-loop.svg',
+    'ai-privacy-basics-redaction-workflow.svg',
+    'document-summary-omission-audit.svg',
+    'email-drafting-boundary-check.svg',
+    'spreadsheet-formula-verification-loop.svg',
+    'weighted-average-vs-simple-mean.svg',
+    'chatgpt-projects-memory-boundaries.svg',
+    'notebooklm-source-grounding-flow.svg',
+    'api-key-exposure-containment-steps.svg',
   ]){
     const svg=read('public/visuals/'+file);
     assert.match(svg,/<svg\b/);
