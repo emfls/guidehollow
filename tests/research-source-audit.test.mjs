@@ -103,7 +103,7 @@ test('guide and Evidence Library expose each original source and preserve the of
   assert(article.includes('documentation checked November 2')||
     article.includes('Documentation checked November 2'));
   assert(evidence.includes('id="evidence-research-source-audit"'));
-  assert(cat.includes('Audit 12 fictional source-backed product claims'));
+  assert(cat.includes('Audit 12 source-backed product claims'));
   assert(article.includes('NOT_ESTABLISHED'));
   const sources=JSON.parse(article.match(/^sources:\s*(\[.*\])$/m)?.[1]??'null');
   assert.equal(sources.length,3);
