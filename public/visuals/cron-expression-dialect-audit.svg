@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Auditing five-field AI cron expressions for day-of-week and timezone traps</title>
+<desc id="desc">Four-check cron audit covering POSIX OR vs strict AND day rules, Sunday 0 vs 7 aliases, DST folds, and next-10 timestamp previews.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="28" font-family="Arial,sans-serif" font-weight="700">Audit AI cron expressions before scheduling production jobs</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">Day-of-month + day-of-week runs as OR in POSIX cron, and Sunday=7 breaks older schedulers.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="64" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Five Fields</text>
+<text x="64" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Min Hr DOM Mon DOW</text>
+<text x="64" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Check step ranges</text>
+<text x="64" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Verify syntax</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="348" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. DOM + DOW</text>
+<text x="348" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">POSIX uses OR union!</text>
+<text x="348" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Not strict AND</text>
+<text x="348" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">Huge silent bug</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Sunday &amp; TZ</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">0 vs 7 portability</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">UTC vs DST jumps</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Check scheduler doc</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Preview 10</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Run Cron Verifier</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Inspect exact dates</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Deploy safely</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Preview 10 upcoming runs locally in GuideHollow's free Cron Schedule Verifier.</text>
+</svg>

@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="Local AI Privacy & PII Redactor"
+  description="Detect and redact emails, phone numbers, API keys, payment cards, IP addresses, and custom names locally inside your browser before pasting text into ChatGPT, Claude, or Gemini."
+  breadcrumbs={[{ name: 'Free Tools', url: '/tools/' }, { name: 'Local AI Privacy & PII Redactor', url: '/tools/pii-redactor/' }]}
+>
+  <header class="page-heading">
+    <p class="eyebrow mint">/ tools / privacy_redactor</p>
+    <h1>Local AI Privacy &amp; PII Redactor</h1>
+    <p>Scrub emails, phone numbers, API secrets, IDs, and custom client names strictly inside your browser tab before pasting notes into any AI chat—then restore your real names locally when the draft comes back.</p>
+  </header>
+
+  <section class="tool-workspace" aria-label="Local PII redactor workspace">
+    <form id="pii-form" class="tool-form" autocomplete="off">
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;">
+        <button type="button" id="pii-sample">Load Example Note</button>
+        <button type="button" id="pii-clear">Clear</button>
+      </div>
+
+      <label for="pii-input">1. Paste raw text locally (never uploaded)
+        <textarea id="pii-input" rows="7" placeholder="Paste an email thread, support ticket, or project note here..."></textarea>
+      </label>
+
+      <label for="pii-custom" style="margin-top:.85rem;display:block;">Custom client, person, or company names to mask (comma-separated)
+        <input id="pii-custom" type="text" placeholder="e.g., Acme Corp, Jordan Rivera, Project Falcon" />
+      </label>
+
+      <fieldset style="margin-top:1rem;border:1px solid var(--line);padding:.85rem;border-radius:6px;">
+        <legend class="small mono">Auto-detect categories</legend>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.45rem;">
+          <label><input type="checkbox" id="opt-emails" checked /> Email addresses</label>
+          <label><input type="checkbox" id="opt-phones" checked /> Phone numbers</label>
+          <label><input type="checkbox" id="opt-secrets" checked /> API keys &amp; tokens</label>
+          <label><input type="checkbox" id="opt-cards" checked /> Card / account digits</label>
+          <label><input type="checkbox" id="opt-ssn" checked /> SSN / ###-##-#### IDs</label>
+          <label><input type="checkbox" id="opt-ips" checked /> IPv4 addresses</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="tool-output" aria-live="polite">
+      <p class="eyebrow mint">/ safe_redacted_output</p>
+      <p id="pii-status" class="small muted">0 sensitive items masked. Ready for local redaction.</p>
+      <textarea id="pii-output" rows="7" readonly aria-label="Redacted safe output"></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem;">
+        <button type="button" id="pii-copy">Copy Safe Text</button>
+        <button type="button" id="pii-download">Download .txt</button>
+      </div>
+
+      <div id="pii-map-wrap" style="margin-top:1.25rem;" hidden>
+        <h3 style="margin-bottom:.4rem;">Local Redaction Key (kept in memory only)</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Placeholder</th><th>Category</th><th>Original (Local Only)</th></tr></thead>
+            <tbody id="pii-map-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <hr style="margin:1.5rem 0;border:0;border-top:1px solid var(--line);" />
+      <label for="pii-ai-reply">2. Optional: paste the AI's reply below to restore real names locally
+        <textarea id="pii-ai-reply" rows="4" placeholder="Paste the AI response containing [EMAIL_1] or [ENTITY_1] tokens here to restore original text strictly in your browser..."></textarea>
+      </label>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem;">
+        <button type="button" id="pii-restore">Restore Real Values Locally</button>
+        <button type="button" id="pii-copy-restored">Copy Restored Draft</button>
+      </div>
+      <textarea id="pii-restored" rows="4" readonly style="margin-top:.5rem;" aria-label="Restored final output" placeholder="Restored output appears here..."></textarea>
+    </div>
+  </section>
+
+  <article class="prose info-content section">
+    <h2>Important privacy limitations to keep in mind</h2>
+    <p>Pattern-based redaction catches common structured identifiers (emails, phone numbers, known API key prefixes, IP addresses, card sequences, and custom names you enter), but it cannot infer unstructured confidential facts like unannounced revenue figures, proprietary source code logic, or unique project details. Always give the redacted output a quick human read before pasting it into an external AI assistant.</p>
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="/guides/how-to-anonymize-sensitive-data-before-using-chatgpt-or-claude/">How to Anonymize Sensitive Data Before Using ChatGPT or Claude</a></li>
+      <li><a href="/guides/ai-data-privacy-checklist-for-small-businesses-and-teams/">AI Data Privacy Checklist for Small Teams</a></li>
+      <li><a href="/troubleshooting/api-key-pasted-into-chatgpt-incident-response/">Accidentally Pasted an API Key into ChatGPT? A Safe Response Checklist</a></li>
+    </ul>
+  </article>
+
+  <script>
+    import { redactSensitiveText, restoreRedactedText, type RedactionMapping } from '../../lib/pii-redactor';
+
+    const inputEl = document.querySelector<HTMLTextAreaElement>('#pii-input');
+    const customEl = document.querySelector<HTMLInputElement>('#pii-custom');
+    const outputEl = document.querySelector<HTMLTextAreaElement>('#pii-output');
+    const statusEl = document.querySelector<HTMLElement>('#pii-status');
+    const mapWrap = document.querySelector<HTMLElement>('#pii-map-wrap');
+    const mapRows = document.querySelector<HTMLElement>('#pii-map-rows');
+    const aiReplyEl = document.querySelector<HTMLTextAreaElement>('#pii-ai-reply');
+    const restoredEl = document.querySelector<HTMLTextAreaElement>('#pii-restored');
+
+    let latestMappings: RedactionMapping[] = [];
+
+    const checked = (id: string) => Boolean(document.querySelector<HTMLInputElement>(id)?.checked);
+
+    function esc(s: string) {
+      return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    }
+
+    function runRedaction() {
+      const raw = inputEl?.value || '';
+      const terms = (customEl?.value || '').split(',').map(s => s.trim()).filter(Boolean);
+      const res = redactSensitiveText(raw, {
+        emails: checked('#opt-emails'),
+        phones: checked('#opt-phones'),
+        secrets: checked('#opt-secrets'),
+        cards: checked('#opt-cards'),
+        ssn: checked('#opt-ssn'),
+        ips: checked('#opt-ips'),
+        customTerms: terms,
+      });
+      latestMappings = res.mappings;
+      if (outputEl) outputEl.value = res.redactedText;
+      if (statusEl) {
+        const breakdown = Object.entries(res.countsByCategory).map(([k, v]) => `${k}: ${v}`).join(' · ');
+        statusEl.textContent = res.totalRedactions
+          ? `${res.totalRedactions} sensitive item${res.totalRedactions === 1 ? '' : 's'} masked (${breakdown}).`
+          : '0 sensitive items detected with current rules.';
+      }
+      if (mapWrap && mapRows) {
+        mapWrap.hidden = res.mappings.length === 0;
+        mapRows.innerHTML = res.mappings.map(m => `<tr><td><code>${esc(m.token)}</code></td><td>${esc(m.category)}</td><td><code>${esc(m.original)}</code></td></tr>`).join('');
+      }
+    }
+
+    inputEl?.addEventListener('input', runRedaction);
+    customEl?.addEventListener('input', runRedaction);
+    ['#opt-emails', '#opt-phones', '#opt-secrets', '#opt-cards', '#opt-ssn', '#opt-ips'].forEach(sel => {
+      document.querySelector(sel)?.addEventListener('change', runRedaction);
+    });
+
+    document.querySelector('#pii-sample')?.addEventListener('click', () => {
+      if (inputEl) {
+        inputEl.value = 'From: Jordan Rivera <jordan.rivera@northstar-demo.example>\nPhone: (415) 555-0194 | Server IP: 192.168.14.88\nClient: Acme Corp — contract renewal due Jan 15.\nNote: rotate staging key sk-proj-demo9876543210abcdef before launch.';
+      }
+      if (customEl) customEl.value = 'Acme Corp, Jordan Rivera';
+      runRedaction();
+    });
+
+    document.querySelector('#pii-clear')?.addEventListener('click', () => {
+      if (inputEl) inputEl.value = '';
+      if (customEl) customEl.value = '';
+      if (aiReplyEl) aiReplyEl.value = '';
+      if (restoredEl) restoredEl.value = '';
+      runRedaction();
+    });
+
+    document.querySelector('#pii-copy')?.addEventListener('click', async () => {
+      if (outputEl?.value) await navigator.clipboard?.writeText(outputEl.value).catch(() => {});
+    });
+
+    document.querySelector('#pii-download')?.addEventListener('click', () => {
+      if (!outputEl?.value) return;
+      const blob = new Blob([outputEl.value], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'redacted-prompt.txt';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.querySelector('#pii-restore')?.addEventListener('click', () => {
+      if (restoredEl) restoredEl.value = restoreRedactedText(aiReplyEl?.value || '', latestMappings);
+    });
+
+    document.querySelector('#pii-copy-restored')?.addEventListener('click', async () => {
+      if (restoredEl?.value) await navigator.clipboard?.writeText(restoredEl.value).catch(() => {});
+    });
+  </script>
+</Base>

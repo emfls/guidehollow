@@ -27,7 +27,7 @@ test('main-site reader routes stay self-contained during AdSense review', async 
 
   const privacyGuide = articles.find(({ name }) => name === 'ai-privacy-basics.md')?.content;
   assert(privacyGuide, 'Privacy guide must exist');
-  assert.match(privacyGuide, /all five free browser tools/);
+  assert.match(privacyGuide, /all eight free browser tools/);
   assert.match(privacyGuide, /does not upload your answers/);
   assert.doesNotMatch(privacyGuide, /two free tools/);
 });

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Verifying AI meeting time conversions across timezones and Daylight Saving</title>
+<desc id="desc">Four-step timezone check distinguishing IANA city zones from ambiguous EST/EDT abbreviations across spring and fall DST dates.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="28" font-family="Arial,sans-serif" font-weight="700">Verify AI meeting times across timezones and Daylight Saving</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">US, UK, EU, and Australia switch clocks on different weeks—always verify with exact IANA cities.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="64" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Use Cities</text>
+<text x="64" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">America/New_York</text>
+<text x="64" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Not ambiguous EST/PST</text>
+<text x="64" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">Explicit IANA zone</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="348" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. Check DST</text>
+<text x="348" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">March &amp; Nov gaps</text>
+<text x="348" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">EU vs US switch weeks</text>
+<text x="348" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Verify exact date</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Anchor UTC</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Convert from 1 source</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Check day rollover</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Asia/AU +1 day!</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Confirm</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">List 2-3 key zones</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Include calendar file</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Zero missed calls</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Original global-scheduling diagram for remote teams and international calls.</text>
+</svg>

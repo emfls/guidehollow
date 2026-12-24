@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Preventing YAML indentation drift, duplicate keys, and the Norway Problem</title>
+<desc id="desc">Four-step YAML audit catching unquoted NO/YES/ON/OFF booleans, silent duplicate key overwrites, and mixed tabs/spaces.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="28" font-family="Arial,sans-serif" font-weight="700">Verify AI YAML configs: quote booleans and catch duplicate keys</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">In YAML 1.1 parsers, unquoted NO (Norway) or ON becomes boolean false/true silently.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="64" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Quote Strings</text>
+<text x="64" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">'NO', 'ON', '1.0'</text>
+<text x="64" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Stops YAML 1.1 bools</text>
+<text x="64" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">No Norway Problem</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="348" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. Duplicate Keys</text>
+<text x="348" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Last key silently wins</text>
+<text x="348" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Check strict parser</text>
+<text x="348" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Zero lost config</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Indentation</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">2 spaces consistently</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Zero tab characters</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Valid hierarchy</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Schema Lint</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Validate YAML 1.2</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Dry-run in CI</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Safe deploy</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Original DevOps configuration audit diagram for Kubernetes, CI, and Docker YAML.</text>
+</svg>

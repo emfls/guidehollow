@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Auditing AI Markdown tables for unescaped pipes and broken columns</title>
+<desc id="desc">Four-step Markdown check catching unescaped | characters inside cells, mismatched header/separator counts, and multi-line wrapping.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="28" font-family="Arial,sans-serif" font-weight="700">Fix broken AI Markdown tables: escaped pipes and column counts</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">Unescaped | characters inside code or prose shift every remaining column and break rendering.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="64" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Escape Pipes</text>
+<text x="64" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Replace cell | -&gt; \|</text>
+<text x="64" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Watch inline `a|b`</text>
+<text x="64" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">Stops column shift</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="348" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. Column Count</text>
+<text x="348" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Header = Sep = Rows</text>
+<text x="348" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Check --- delimiters</text>
+<text x="348" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Valid GFM syntax</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Line Breaks</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">No raw newlines</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Use &lt;br&gt; if needed</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Keeps rows intact</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Render Test</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Preview in target app</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Check mobile scroll</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Clean publish</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Original Markdown formatting verification diagram for docs, GitHub, and wikis.</text>
+</svg>

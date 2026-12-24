@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const page=readFileSync(new URL('../src/pages/[category]/[slug].astro', import.meta.url),'utf8');
+const visuals=readFileSync(new URL('../src/lib/article-visuals.ts', import.meta.url),'utf8');
 const asset=readFileSync(new URL('../public/visuals/meeting-notes-approval-boundary.svg',import.meta.url),'utf8');
 
 test('meeting diagram is meaningful and accessible',()=>{
-  assert.match(page,/extract-meeting-action-items-with-ai/);
+  assert.match(visuals,/extract-meeting-action-items-with-ai/);
   assert.match(page,/article-visual/);
   assert.match(page,/<img src=\{visual.src\} alt=\{visual.alt\}/);
   assert.match(page,/<figcaption>/);

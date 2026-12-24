@@ -25,10 +25,10 @@ test('safe prompt builder demo cannot replace visitor writing',()=>{
 });
 
 test('first-task diagram has textual alternative and honest provenance',()=>{
-  const page=read('src/pages/[category]/[slug].astro');
+  const visuals=read('src/lib/article-visuals.ts');
   const svg=read('public/visuals/first-ai-task-source-check.svg');
-  assert.match(page,/first-ai-task-source-check\.svg/);
-  assert.match(page,/not a native AI test/);
+  assert.match(visuals,/first-ai-task-source-check\.svg/);
+  assert.match(visuals,/not a native AI test/);
   assert.match(svg,/<title id="title">/);
   assert.match(svg,/<desc id="desc">/);
   assert.match(svg,/Location not confirmed/);

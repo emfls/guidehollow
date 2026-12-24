@@ -23,7 +23,7 @@ const sample = presets[0];
       <fieldset id="cron-controls" disabled>
         <legend>Schedule settings</legend>
         <div class="cron-presets">
-          <label for="cron-preset">Fictional preset
+          <label for="cron-preset">Example preset
             <select id="cron-preset">
               {presets.map(preset => <option data-expression={preset.expression} data-reference={preset.reference} data-sunday={preset.sunday} data-zone={preset.zone}>{preset.label}</option>)}
             </select>

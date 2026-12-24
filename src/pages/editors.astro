@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { publishedArticles } from '../lib/content';
+import { browserTools } from '../lib/tools';
+const posts = await publishedArticles();
+---
+<Base
+  title="Editorial Team & Testing Standards"
+  description="Meet the editorial engineering standards behind GuideHollow: how guides are researched, verified against official documentation, and paired with local browser tools."
+  breadcrumbs={[{ name: 'Editorial Team', url: '/editors/' }]}
+>
+  <header class="page-heading">
+    <p class="eyebrow mint">/ editors</p>
+    <h1>Editorial Team &amp; Review Standards</h1>
+    <p>How GuideHollow researches, writes, tests, and maintains {posts.length} practical AI guides and {browserTools.length} browser-local utilities.</p>
+  </header>
+
+  <article class="prose info-content">
+    <h2>Who writes and reviews GuideHollow</h2>
+    <p>GuideHollow is independently published, edited, and engineered by <a href="https://github.com/emfls">emfls</a> under the <strong>GuideHollow Editorial</strong> imprint. Rather than outsourcing generic summaries to anonymous content mills, every guide and browser utility is developed in the open inside our <a href="https://github.com/emfls/guidehollow">public repository</a> with full commit history, automated regression tests, and transparent source citations.</p>
+
+    <h2>Our four-stage publication standard</h2>
+    <table>
+      <thead>
+        <tr><th>Stage</th><th>What we verify</th><th>Reader benefit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Practical Task Scoping</td><td>Start from a real recurring problem (cost control, data redaction, broken JSON, citation checks, spreadsheet formulas)</td><td>Zero filler introductions; actionable structure from paragraph one</td></tr>
+        <tr><td>2. Primary Source Audit</td><td>Cross-check vendor behavior against official OpenAI, Anthropic, Google, Microsoft, NIST, and W3C documentation</td><td>Direct primary links at the bottom of every article with explicit review dates</td></tr>
+        <tr><td>3. Browser-Local Utility Pairing</td><td>Pair complex verification steps with client-side calculators, redactors, validators, and downloadable practice files</td><td>Readers test real edge cases locally without creating accounts or uploading files</td></tr>
+        <tr><td>4. Automated CI Integrity</td><td>Verify every internal link, structured data block, diagram, and utility unit test before deployment</td><td>Zero broken downloads, accurate counts, and reliable mobile/desktop readability</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How updates and corrections work</h2>
+    <p>AI tools, privacy controls, and model pricing evolve frequently. Whenever a vendor updates an interface, privacy rule, or formula behavior—or when a reader reports an issue through our <a href="/contact/">contact page</a>—we verify the primary source, update the guide text and matching tool logic, and bump the visible <code>updatedDate</code> timestamp.</p>
+
+    <h2>Explore our work</h2>
+    <ul>
+      <li><a href="/tools/">All {browserTools.length} Free Browser Tools</a> — Token Cost Calculator, Local PII Redactor, AI JSON Cleaner, Prompt Builder, Response Checklist, Weighted Average Audit, Source Claim Verifier, and Cron Verifier.</li>
+      <li><a href="/site-directory/">Complete Site Directory ({posts.length} guides)</a> — browse every guide by category.</li>
+      <li><a href="/editorial-policy/">Editorial Policy</a> · <a href="/about/">About GuideHollow</a> · <a href="/contact/">Contact &amp; Corrections</a></li>
+    </ul>
+  </article>
+</Base>

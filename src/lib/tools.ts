@@ -15,7 +15,31 @@ export const cronTool = {
   text: 'cron crontab scheduler next run POSIX OR strict AND day of month weekday Sunday UTC DST timezone',
 };
 
+export const tokenCostTool = {
+  title: 'AI Token & API Cost Calculator',
+  description: 'Estimate prompt tokens from pasted text and compare monthly API costs across GPT-4.1, Claude, and Gemini locally.',
+  url: '/tools/ai-token-cost-estimator/',
+  text: 'token counter api cost calculator openai gpt claude sonnet gemini flash pricing estimator budget',
+};
+
+export const piiRedactorTool = {
+  title: 'Local AI Privacy & PII Redactor',
+  description: 'Automatically mask emails, phone numbers, API keys, card numbers, and custom client names in your browser before pasting into AI.',
+  url: '/tools/pii-redactor/',
+  text: 'pii redactor anonymize privacy mask email phone api key secret redact before chatgpt claude local',
+};
+
+export const jsonCleanerTool = {
+  title: 'AI JSON Output Cleaner & Validator',
+  description: 'Strip Markdown fences, trailing commas, smart quotes, and comments from AI-generated JSON and inspect every field locally.',
+  url: '/tools/json-schema-cleaner/',
+  text: 'json validator cleaner repair trailing comma markdown fence llm output schema inspector formatter',
+};
+
 export const browserTools = [
+  tokenCostTool,
+  piiRedactorTool,
+  jsonCleanerTool,
   { title: 'AI Prompt Builder', description: 'Create a structured prompt, copy it, or download it as text.', url: '/tools/ai-prompt-builder/', text: 'goal context audience constraints format free tool' },
   { title: 'AI Response Quality Checklist', description: 'Review facts, sources, freshness, privacy, and requirements.', url: '/tools/ai-response-checklist/', text: 'verify review facts quality free tool' },
   { title: 'Weighted Average Audit Workbench', description: 'Independently calculate sales-weighted averages, reconcile channels, and validate CSV inputs.', url: '/tools/weighted-price-checker/', text: 'csv sample spreadsheet audit weighted average units price revenue validation' },

@@ -44,7 +44,7 @@ test('about and editorial-policy pages disclose both the origin and limits of ac
   }
   assert(policy.includes('Updated December 24, 2026'));
   assert(policy.includes('AdSense'));
-  assert(about.includes('Five free browser tools for drafting'));
+  assert(about.includes('Eight free browser tools for estimating'));
   assert(about.includes('visitor studies'));
   assert(policy.includes('One path was deliberately nonexistent'));
 });

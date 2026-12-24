@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Four-step pipeline to repair common LLM JSON formatting errors</title>
+<desc id="desc">Workflow stripping Markdown fences, normalizing smart quotes and Python literals, removing trailing commas, and checking schema.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="28" font-family="Arial,sans-serif" font-weight="700">Fix broken AI JSON output before piping into scripts or spreadsheets</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">Strip prose wrappers, Markdown fences, comments, and trailing commas, then inspect field types.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="64" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Strip Fences</text>
+<text x="64" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Remove ```json blocks</text>
+<text x="64" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Trim extra chat prose</text>
+<text x="64" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Isolate payload</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="348" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. Fix Syntax</text>
+<text x="348" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Remove trailing commas</text>
+<text x="348" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Fix smart quotes</text>
+<text x="348" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">True -&gt; true</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Parse Strict</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Run JSON.parse()</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Check line &amp; column</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Zero silent errors</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Audit Fields</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Inspect null &amp; types</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Verify required keys</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Safe for pipeline</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Use the free AI JSON Output Cleaner &amp; Validator on GuideHollow to repair and inspect payloads locally.</text>
+</svg>

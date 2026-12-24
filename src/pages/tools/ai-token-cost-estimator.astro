@@ -1,0 +1,159 @@
+---
+import Base from '../../layouts/Base.astro';
+import { tokenCostTool, MODEL_RATES } from './_token-helper';
+---
+<Base
+  title="AI Token & API Cost Calculator"
+  description="Count estimated tokens for any prompt or document and compare monthly API costs across GPT-4.1, Claude, and Gemini locally in your browser."
+  breadcrumbs={[{ name: 'Free Tools', url: '/tools/' }, { name: 'AI Token & API Cost Calculator', url: '/tools/ai-token-cost-estimator/' }]}
+>
+  <header class="page-heading">
+    <p class="eyebrow mint">/ tools / token_cost</p>
+    <h1>AI Token &amp; API Cost Calculator</h1>
+    <p>Paste a real prompt to estimate token count, or adjust workload sliders to compare monthly costs across major OpenAI, Anthropic, and Google models locally—nothing leaves your browser.</p>
+  </header>
+
+  <section class="tool-workspace" aria-label="Token and API cost calculator">
+    <form id="tc-form" class="tool-form" autocomplete="off">
+      <div class="tool-actions" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;">
+        <button type="button" class="tc-preset" data-in="800" data-out="350" data-req="500">Email &amp; Memo Assistant</button>
+        <button type="button" class="tc-preset" data-in="12000" data-out="1200" data-req="200">20-Page PDF Summary</button>
+        <button type="button" class="tc-preset" data-in="2500" data-out="900" data-req="3000">Team Support Bot</button>
+        <button type="button" class="tc-preset" data-in="18000" data-out="2500" data-req="400">Code Review Pipeline</button>
+      </div>
+
+      <label for="tc-text">Optional: paste prompt or document text to count tokens live
+        <textarea id="tc-text" rows="5" placeholder="Paste any prompt, email, or document excerpt here to estimate its token count and sync the Input Tokens field automatically..."></textarea>
+      </label>
+      <p id="tc-text-stats" class="small muted">0 characters · 0 words · ~0 estimated tokens</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.85rem;margin-top:1rem;">
+        <label for="tc-in">Input tokens / request
+          <input id="tc-in" type="number" min="0" max="2000000" step="50" value="2500" />
+        </label>
+        <label for="tc-out">Output tokens / request
+          <input id="tc-out" type="number" min="0" max="500000" step="50" value="900" />
+        </label>
+        <label for="tc-req">Requests / month
+          <input id="tc-req" type="number" min="1" max="10000000" step="100" value="3000" />
+        </label>
+      </div>
+      <p class="small muted" style="margin-top:.75rem;">Calculations use illustrative standard API list rates per 1M tokens. Always confirm live tier pricing, batch discounts, and prompt-caching rates on each vendor's official pricing page.</p>
+    </form>
+
+    <div class="tool-output" aria-live="polite">
+      <p class="eyebrow mint">/ monthly_cost_comparison</p>
+      <h2 id="tc-headline" style="margin-top:.25rem;">Estimated cost for 3,000 requests/mo</h2>
+      <p id="tc-summary" class="small muted">Input: 7.50M tokens/mo · Output: 2.70M tokens/mo</p>
+
+      <div id="tc-chart" style="margin:1.25rem 0;" aria-label="Visual monthly cost bar chart"></div>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%;font-size:.86rem;border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:.45rem .35rem;">Model</th>
+              <th style="text-align:right;padding:.45rem .35rem;">In/1M</th>
+              <th style="text-align:right;padding:.45rem .35rem;">Out/1M</th>
+              <th style="text-align:right;padding:.45rem .35rem;">Monthly</th>
+              <th style="text-align:right;padding:.45rem .35rem;">Annual</th>
+            </tr>
+          </thead>
+          <tbody id="tc-rows">
+            {MODEL_RATES.map(m => (
+              <tr>
+                <td style="padding:.45rem .35rem;"><strong>{m.name}</strong><br /><span class="small muted">{m.provider} · {m.tier}</span></td>
+                <td style="text-align:right;padding:.45rem .35rem;">${m.inputPerMillion.toFixed(2)}</td>
+                <td style="text-align:right;padding:.45rem .35rem;">${m.outputPerMillion.toFixed(2)}</td>
+                <td style="text-align:right;padding:.45rem .35rem;">—</td>
+                <td style="text-align:right;padding:.45rem .35rem;">—</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <article class="prose info-content section">
+    <h2>How token pricing affects real AI budgets</h2>
+    <p>Most teams underestimate API spend for one reason: <strong>output tokens typically cost 3× to 8× more than input tokens</strong>, and multi-turn chat histories resend earlier messages on every turn. Routing routine classification, extraction, and first-draft summarization to fast budget models while reserving flagship models for complex synthesis often cuts monthly spend by 60–80% with no loss in quality.</p>
+    <h2>Related guides and tools</h2>
+    <ul>
+      <li><a href="/guides/how-ai-tokens-work-and-how-to-estimate-api-costs/">How AI Tokens Work and How to Estimate API Costs Accurately</a> — learn how chunking, context windows, and caching change real bills.</li>
+      <li><a href="/ai-tools/chatgpt-vs-claude-vs-gemini-practical-workflow-comparison/">ChatGPT vs. Claude vs. Gemini in 2026</a> — compare workflows across writing, spreadsheets, and Google Workspace.</li>
+      <li><a href="/tools/pii-redactor/">Local AI Privacy &amp; PII Redactor</a> — strip sensitive fields locally before sending prompts to any API.</li>
+    </ul>
+  </article>
+
+  <script>
+    import { estimateTextTokens, calculateMonthlyCosts, formatUsd } from '../../lib/token-cost';
+
+    const textEl = document.querySelector<HTMLTextAreaElement>('#tc-text');
+    const statsEl = document.querySelector<HTMLElement>('#tc-text-stats');
+    const inEl = document.querySelector<HTMLInputElement>('#tc-in');
+    const outEl = document.querySelector<HTMLInputElement>('#tc-out');
+    const reqEl = document.querySelector<HTMLInputElement>('#tc-req');
+    const headEl = document.querySelector<HTMLElement>('#tc-headline');
+    const sumEl = document.querySelector<HTMLElement>('#tc-summary');
+    const rowsEl = document.querySelector<HTMLElement>('#tc-rows');
+    const chartEl = document.querySelector<HTMLElement>('#tc-chart');
+
+    function render() {
+      const inTok = Math.max(0, Number(inEl?.value || 0));
+      const outTok = Math.max(0, Number(outEl?.value || 0));
+      const reqs = Math.max(0, Number(reqEl?.value || 0));
+      const results = calculateMonthlyCosts(inTok, outTok, reqs);
+      const totalInM = ((inTok * reqs) / 1_000_000).toFixed(2);
+      const totalOutM = ((outTok * reqs) / 1_000_000).toFixed(2);
+      if (headEl) headEl.textContent = `Estimated cost for ${reqs.toLocaleString('en-US')} requests/mo`;
+      if (sumEl) sumEl.textContent = `Total volume: ${totalInM}M input tokens + ${totalOutM}M output tokens per month`;
+
+      if (rowsEl) {
+        rowsEl.innerHTML = results.map(r => `
+          <tr>
+            <td style="padding:.45rem .35rem;"><strong>${r.model.name}</strong><br><span class="small muted">${r.model.provider} · ${r.model.tier}</span></td>
+            <td style="text-align:right;padding:.45rem .35rem;">$${r.model.inputPerMillion.toFixed(2)}</td>
+            <td style="text-align:right;padding:.45rem .35rem;">$${r.model.outputPerMillion.toFixed(2)}</td>
+            <td style="text-align:right;padding:.45rem .35rem;"><strong>${formatUsd(r.monthlyUsd)}</strong></td>
+            <td style="text-align:right;padding:.45rem .35rem;">${formatUsd(r.annualUsd)}</td>
+          </tr>
+        `).join('');
+      }
+
+      if (chartEl) {
+        const maxVal = Math.max(0.01, ...results.map(r => r.monthlyUsd));
+        const bars = results.map((r, i) => {
+          const y = 14 + i * 34;
+          const w = Math.max(6, Math.round((r.monthlyUsd / maxVal) * 320));
+          const fill = r.model.tier.startsWith('Fast') ? '#2a7757' : '#173d34';
+          return `<text x="0" y="${y + 15}" font-size="12" fill="currentColor" font-family="Inter,sans-serif">${r.model.name}</text>`
+            + `<rect x="140" y="${y}" width="${w}" height="20" rx="4" fill="${fill}"/>`
+            + `<text x="${148 + w}" y="${y + 15}" font-size="12" font-weight="600" fill="currentColor" font-family="Inter,sans-serif">${formatUsd(r.monthlyUsd)}/mo</text>`;
+        }).join('');
+        chartEl.innerHTML = `<svg viewBox="0 0 560 ${18 + results.length * 34}" width="100%" role="img" aria-label="Monthly API cost bar comparison">${bars}</svg>`;
+      }
+    }
+
+    textEl?.addEventListener('input', () => {
+      const m = estimateTextTokens(textEl.value);
+      if (statsEl) statsEl.textContent = `${m.characters.toLocaleString('en-US')} characters · ${m.words.toLocaleString('en-US')} words · ~${m.estimatedTokens.toLocaleString('en-US')} estimated tokens`;
+      if (m.estimatedTokens > 0 && inEl) {
+        inEl.value = String(m.estimatedTokens);
+        render();
+      }
+    });
+
+    [inEl, outEl, reqEl].forEach(el => el?.addEventListener('input', render));
+    document.querySelectorAll<HTMLButtonElement>('.tc-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (inEl) inEl.value = btn.dataset.in || '2500';
+        if (outEl) outEl.value = btn.dataset.out || '900';
+        if (reqEl) reqEl.value = btn.dataset.req || '3000';
+        render();
+      });
+    });
+
+    render();
+  </script>
+</Base>

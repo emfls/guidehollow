@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Spotting and containing prompt injection hidden inside untrusted documents</title>
+<desc id="desc">Four-layer security defense separating system instructions from untrusted content, inspecting hidden text, and blocking unauthorized actions.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="28" font-family="Arial,sans-serif" font-weight="700">Spot prompt injection hidden inside web pages, emails, and PDFs</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">Treat every pasted document as untrusted data—never let document text override your real task.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="64" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Untrusted Data</text>
+<text x="64" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">PDFs, emails &amp; HTML</text>
+<text x="64" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">May hide instructions</text>
+<text x="64" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Never trust blindly</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="348" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. Delimit Input</text>
+<text x="348" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Wrap in XML/quotes</text>
+<text x="348" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Ignore nested commands</text>
+<text x="348" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">Data != instructions</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Limit Tools</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Block auto-send/delete</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Require human click</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Least privilege</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Audit Output</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Check stray links</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Spot tone/goal hijacks</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Safe summary</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Original AI security workflow diagram for document summarization and research.</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Building parameterized reusable prompt templates without data leakage</title>
+<desc id="desc">Four-step template structure isolating static rules from bracketed {{INPUT}} slots so old client data never carries over.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="28" font-family="Arial,sans-serif" font-weight="700">Build reusable prompt templates without leaking old client data</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">Separate frozen instructions from clear {{PLACEHOLDER}} variables and reset context each run.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="64" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Freeze Rules</text>
+<text x="64" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Role, tone &amp; format</text>
+<text x="64" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Error fallback rule</text>
+<text x="64" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Never edit inline</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="348" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. Named Slots</text>
+<text x="348" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">{{CLIENT}} {{NOTES}}</text>
+<text x="348" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Clear delimiters</text>
+<text x="348" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">Zero stale leftovers</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Fresh Chat</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Start clean thread</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Avoid prior context</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Prevent cross-leak</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Version Log</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Track template v1/v2</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Test before rollout</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Share with team</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Compose and save reusable structured templates in GuideHollow's AI Prompt Builder.</text>
+</svg>

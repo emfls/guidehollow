@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Auditing AI-generated URL query strings and UTM tracking parameters</title>
+<desc id="desc">Four-part URL hygiene guide checking single question mark placement, percent-encoding, fragment order, and lowercase UTM consistency.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="28" font-family="Arial,sans-serif" font-weight="700">Audit AI URLs and UTM parameters before launching campaigns</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">Duplicate ? marks, unencoded spaces, or misplaced #fragments silently break analytics attribution.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="64" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Structure</text>
+<text x="64" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">One ? before query</text>
+<text x="64" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">&amp; between params</text>
+<text x="64" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">#hash goes last</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="348" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. Encoding</text>
+<text x="348" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Encode spaces &amp; &amp;</text>
+<text x="348" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Avoid double %2520</text>
+<text x="348" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">Valid RFC URLs</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. UTM Hygiene</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Lowercase utm_source</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">No PII in query params</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Clean GA4 reports</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Live Click</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Test final destination</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Confirm 200 status</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Launch safely</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Original marketing and web-analytics URL validation workflow diagram.</text>
+</svg>

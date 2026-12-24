@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="AI JSON Output Cleaner & Validator"
+  description="Fix broken AI-generated JSON locally in your browser: remove Markdown code fences, trailing commas, smart quotes, comments, and Python literals, then inspect every field."
+  breadcrumbs={[{ name: 'Free Tools', url: '/tools/' }, { name: 'AI JSON Output Cleaner & Validator', url: '/tools/json-schema-cleaner/' }]}
+>
+  <header class="page-heading">
+    <p class="eyebrow mint">/ tools / json_cleaner</p>
+    <h1>AI JSON Output Cleaner &amp; Validator</h1>
+    <p>Paste messy JSON returned by ChatGPT, Claude, or Gemini to strip Markdown fences, trailing commas, smart quotes, comments, and Python booleans—and inspect every field strictly in your browser.</p>
+  </header>
+
+  <section class="tool-workspace" aria-label="AI JSON cleaner workspace">
+    <form id="jc-form" class="tool-form" autocomplete="off">
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;">
+        <button type="button" id="jc-sample">Load Broken AI Output</button>
+        <button type="button" id="jc-clear">Clear</button>
+      </div>
+      <label for="jc-input">Paste raw AI JSON output
+        <textarea id="jc-input" rows="11" spellcheck="false" placeholder='Paste raw output (including ```json fences, trailing commas, or commentary)...'></textarea>
+      </label>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem;">
+        <button type="button" id="jc-run" class="button primary">Clean &amp; Validate</button>
+        <button type="button" id="jc-minify">Minify Output</button>
+      </div>
+    </form>
+
+    <div class="tool-output" aria-live="polite">
+      <p class="eyebrow mint">/ validated_json</p>
+      <p id="jc-status" class="small muted">Paste JSON or click "Load Broken AI Output" to test instant repair.</p>
+      <ul id="jc-fixes" class="small" hidden></ul>
+      <textarea id="jc-output" rows="10" readonly spellcheck="false" aria-label="Cleaned JSON output"></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem;">
+        <button type="button" id="jc-copy">Copy Clean JSON</button>
+        <button type="button" id="jc-download">Download .json</button>
+      </div>
+
+      <div id="jc-schema-wrap" style="margin-top:1.25rem;" hidden>
+        <h3 style="margin-bottom:.4rem;">Field &amp; Type Inspector</h3>
+        <p id="jc-meta" class="small muted"></p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Key</th><th>Type</th><th>Value Preview</th></tr></thead>
+            <tbody id="jc-fields"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <article class="prose info-content section">
+    <h2>Why valid syntax still needs a data audit</h2>
+    <p>Fixing a trailing comma or stripping Markdown fences makes JSON parseable by `JSON.parse()`, but syntax repair never proves the underlying values match your source document. Check nullable fields, date formats, and enum strings before piping cleaned output into production APIs or spreadsheets.</p>
+    <h2>Related guides</h2>
+    <ul>
+      <li><a href="/troubleshooting/fix-broken-ai-json-output-trailing-commas-markdown-fences/">How to Fix Broken AI JSON Output: Markdown Fences, Trailing Commas, and Smart Quotes</a></li>
+      <li><a href="/guides/ai-valid-json-without-inventing-data/">How to Get AI to Output Valid JSON Without Inventing Missing Data</a></li>
+      <li><a href="/prompts/few-shot-schema-validation-pydantic-json/">Few-Shot Prompt Engineering for Deterministic Pydantic and JSON Schema Compliance</a></li>
+    </ul>
+  </article>
+
+  <script>
+    import { cleanAndValidateAiJson } from '../../lib/json-cleaner';
+
+    const inputEl = document.querySelector<HTMLTextAreaElement>('#jc-input');
+    const outputEl = document.querySelector<HTMLTextAreaElement>('#jc-output');
+    const statusEl = document.querySelector<HTMLElement>('#jc-status');
+    const fixesEl = document.querySelector<HTMLUListElement>('#jc-fixes');
+    const schemaWrap = document.querySelector<HTMLElement>('#jc-schema-wrap');
+    const metaEl = document.querySelector<HTMLElement>('#jc-meta');
+    const fieldsEl = document.querySelector<HTMLElement>('#jc-fields');
+
+    let lastMinified = '';
+
+    function esc(s: string) {
+      return s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    }
+
+    function runClean(minified = false) {
+      const res = cleanAndValidateAiJson(inputEl?.value || '');
+      lastMinified = res.minified;
+      if (outputEl) outputEl.value = minified && res.valid ? res.minified : res.formatted;
+      if (fixesEl) {
+        fixesEl.hidden = res.fixesApplied.length === 0;
+        fixesEl.innerHTML = res.fixesApplied.map(f => `<li>${esc(f)}</li>`).join('');
+      }
+      if (res.valid) {
+        if (statusEl) statusEl.textContent = `Valid JSON (${res.rootType}, depth ${res.maxDepth}). ${res.fixesApplied.length} automatic repair${res.fixesApplied.length === 1 ? '' : 's'} applied.`;
+        if (schemaWrap && fieldsEl && metaEl) {
+          schemaWrap.hidden = res.fields.length === 0;
+          metaEl.textContent = `Root: ${res.rootType} · Items/keys: ${res.itemCount} · Max depth: ${res.maxDepth}`;
+          fieldsEl.innerHTML = res.fields.map(f => `<tr><td><code>${esc(f.key)}</code></td><td>${esc(f.type)}</td><td><code>${esc(f.preview)}</code></td></tr>`).join('');
+        }
+      } else {
+        if (statusEl) statusEl.textContent = `Parse error: ${res.errorMessage || 'Invalid JSON'}`;
+        if (schemaWrap) schemaWrap.hidden = true;
+      }
+    }
+
+    document.querySelector('#jc-run')?.addEventListener('click', () => runClean(false));
+    document.querySelector('#jc-minify')?.addEventListener('click', () => runClean(true));
+    inputEl?.addEventListener('input', () => runClean(false));
+
+    document.querySelector('#jc-sample')?.addEventListener('click', () => {
+      if (inputEl) {
+        inputEl.value = 'Here is the extracted record:\n```json\n{\n  // Generated summary\n  “invoice_id”: “INV-2026-104”,\n  "approved": True,\n  "reviewer": None,\n  "items": ["Setup", "Audit",],\n}\n```';
+      }
+      runClean(false);
+    });
+
+    document.querySelector('#jc-clear')?.addEventListener('click', () => {
+      if (inputEl) inputEl.value = '';
+      if (outputEl) outputEl.value = '';
+      if (statusEl) statusEl.textContent = 'Cleared. Paste JSON to inspect.';
+      if (fixesEl) fixesEl.hidden = true;
+      if (schemaWrap) schemaWrap.hidden = true;
+    });
+
+    document.querySelector('#jc-copy')?.addEventListener('click', async () => {
+      if (outputEl?.value) await navigator.clipboard?.writeText(outputEl.value).catch(() => {});
+    });
+
+    document.querySelector('#jc-download')?.addEventListener('click', () => {
+      if (!outputEl?.value) return;
+      const blob = new Blob([outputEl.value], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cleaned-output.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+</Base>

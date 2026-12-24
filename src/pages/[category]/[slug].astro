@@ -8,122 +8,60 @@ import { categories, site } from '../../config';
 import { isUsefulTagArchive } from '../../lib/seo';
 import { sourceReferenceLabel } from '../../lib/source-references';
 import { relatedArticles } from '../../lib/related';
+import { articleVisuals } from '../../lib/article-visuals';
 export async function getStaticPaths() { return (await publishedArticles()).map(post => ({params: { category: post.data.category, slug: post.data.slug }, props: {post} })); }
 const { post } = Astro.props;
-const visualBySlug: Record<string,{ src:string; alt:string; caption:string }> = {
-  'what-is-generative-ai': {
-    src: '/visuals/first-ai-task-source-check.svg',
-    alt: 'Three steps for a first AI task: provide fictional notes, ask for a draft, then verify details and mark the unknown location rather than making one up.',
-    caption: 'Your first AI task is a simple loop: give the notes, draft, and check every important detail. Diagram from a fictional example, not a native AI test.',
-  },
-  'extract-meeting-action-items-with-ai': {
-    src: '/visuals/meeting-notes-approval-boundary.svg',
-    alt: 'Approved meeting notes move through three verification questions to a factual action summary, while unapproved suggestions remain excluded.',
-    caption: 'A practical boundary: only approved decisions and explicitly assigned tasks enter the action summary. Illustrative process diagram.',
-  },
-  'a-practical-ai-prompt-framework': {
-    src: '/visuals/prompt-framework-five-part-loop.svg',
-    alt: 'Five-part prompt diagram separating Goal, Inputs, Boundaries, Format, and Human verification.',
-    caption: 'Keeping verified inputs separate from boundary constraints prevents silent assumptions. Original process diagram.',
-  },
-  'how-to-write-better-ai-prompts': {
-    src: '/visuals/better-prompts-before-after-check.svg',
-    alt: 'Comparison between a vague update request that invites guesses and a bounded instruction with explicit rules.',
-    caption: 'Clear audience limits and explicit negative guards make drafts faster to verify. Original editorial diagram.',
-  },
-  'how-to-use-chatgpt-search': {
-    src: '/visuals/chatgpt-search-source-verification.svg',
-    alt: 'Three-step search audit: remove private identifiers, open cited primary URLs, and log missing exceptions.',
-    caption: 'Inspect the underlying primary page rather than relying solely on summary text. Original verification diagram.',
-  },
-  'getting-started-with-chatgpt': {
-    src: '/visuals/getting-started-two-turn-verification.svg',
-    alt: 'Two-turn workflow showing first draft generation, targeted defect correction, and final diff inspection.',
-    caption: 'Treating Turn 1 as a rough draft for Turn 2 inspection avoids accepting subtle mistakes. Original editorial diagram.',
-  },
-  'why-ai-gives-wrong-answers': {
-    src: '/visuals/wrong-answer-three-way-triage.svg',
-    alt: 'Diagnostic triage separating contradicted claims, unsupported guesses, and prompt ambiguity.',
-    caption: 'Fix contradicted claims from primary sources and label unresolved gaps explicitly. Original teaching diagram.',
-  },
-  'how-to-handle-ai-context-limits': {
-    src: '/visuals/context-limit-handoff-packet.svg',
-    alt: 'Transition from an overloaded conversation to a fresh chat via a human-checked handoff summary.',
-    caption: 'Compact human-checked handoffs preserve core rules when starting a clean session. Original workflow diagram.',
-  },
-  'chatgpt-vs-claude-vs-gemini-practical-workflow-comparison': {
-    src: '/visuals/chatgpt-claude-gemini-workflow-matrix.svg',
-    alt: 'Four-column workflow decision guide comparing ChatGPT, Claude, Gemini, and mandatory human verification.',
-    caption: 'Choose an AI assistant by where your files live and what review step your task demands. Original workflow diagram.',
-  },
-  'ai-data-privacy-checklist-for-small-businesses-and-teams': {
-    src: '/visuals/team-ai-data-privacy-redaction-tiers.svg',
-    alt: 'Three-tier AI data privacy classification separating public data, redacted drafts, restricted secrets, and account controls.',
-    caption: 'Classify workplace data into Green, Amber, and Red tiers before pasting notes into any AI chat. Original editorial diagram.',
-  },
-  'business-writing-ai-prompts-reports-proposals-meeting-notes': {
-    src: '/visuals/workplace-ai-prompt-template-architecture.svg',
-    alt: 'Four-block workplace prompt template architecture separating context, verified facts, guardrails, and output shape.',
-    caption: 'Separating verified notes from formatting constraints keeps workplace drafts clear and accurate. Original prompt diagram.',
-  },
-  'why-ai-hallucinates-citations-and-how-to-fact-check-fast': {
-    src: '/visuals/five-minute-ai-citation-fact-check-loop.svg',
-    alt: 'Five-minute AI citation audit process from isolating risky claims to opening primary sources and repairing errors.',
-    caption: 'Verify high-risk claims directly on primary domains before citing any link, statistic, or quote. Original editorial diagram.',
-  },
-  'ai-privacy-basics': {
-    src: '/visuals/ai-privacy-basics-redaction-workflow.svg',
-    alt: 'Four-step everyday privacy redaction workflow before sending a prompt to an AI assistant.',
-    caption: 'Strip personal identifiers locally, check account settings, and restore real names only after drafting. Original privacy diagram.',
-  },
-  'how-to-summarize-long-documents-with-ai': {
-    src: '/visuals/document-summary-omission-audit.svg',
-    alt: 'Four-stage document summary audit comparing source sections, numbers, exceptions, and final output.',
-    caption: 'Audit long-document summaries section by section to catch dropped exceptions, dates, and caps. Original editorial diagram.',
-  },
-  'how-to-draft-emails-with-ai': {
-    src: '/visuals/email-drafting-boundary-check.svg',
-    alt: 'Four-step workplace email drafting check keeping approved dates, facts, and open questions intact.',
-    caption: 'Supply exact verified facts and diff dates and promises before sending any AI-assisted email. Original workflow diagram.',
-  },
-  'how-to-use-ai-for-spreadsheet-tasks': {
-    src: '/visuals/spreadsheet-formula-verification-loop.svg',
-    alt: 'Four-step spreadsheet formula audit covering cell ranges, blank and text traps, manual checks, and rollout.',
-    caption: 'Test AI-suggested formulas on edge-case sample rows before applying them across a full workbook. Original verification diagram.',
-  },
-  'verify-ai-weighted-average-price-spreadsheet': {
-    src: '/visuals/weighted-average-vs-simple-mean.svg',
-    alt: 'Comparison between revenue divided by total units sold and an unweighted simple average of listed prices.',
-    caption: 'Weighted average divides total revenue by total sold units so rare SKUs never skew pricing KPIs. Original arithmetic diagram.',
-  },
-  'chatgpt-projects-recurring-work-setup': {
-    src: '/visuals/chatgpt-projects-memory-boundaries.svg',
-    alt: 'Four-step ChatGPT Projects layout separating approved reference files, concise instructions, thread scope, and privacy audits.',
-    caption: 'Separate frozen reference documents from rough drafts to prevent stale assumptions in recurring workspaces. Original workflow diagram.',
-  },
-  'notebooklm-source-checked-study-guide': {
-    src: '/visuals/notebooklm-source-grounding-flow.svg',
-    alt: 'Four-step NotebookLM source-grounding flow from clean uploads to clicking inline citations and exporting verified study notes.',
-    caption: 'Curate clean final files and click inline citations directly to confirm surrounding context. Original study-workflow diagram.',
-  },
-  'api-key-pasted-into-chatgpt-incident-response': {
-    src: '/visuals/api-key-exposure-containment-steps.svg',
-    alt: 'Four-step API key leak containment order starting with immediate issuer revocation before rotation, log audit, and chat cleanup.',
-    caption: 'Revoke and rotate exposed credentials at the provider console immediately; deleting the chat comes last. Original security diagram.',
-  },
-};
-const visual = visualBySlug[post.data.slug];
+const visual = articleVisuals[post.data.slug];
+
+function matchingToolFor(slug: string, category: string) {
+  if (/json|pydantic|yaml|markdown/.test(slug)) {
+    return { title: 'AI JSON Output Cleaner & Validator', url: '/tools/json-schema-cleaner/', cta: 'Strip Markdown fences, repair commas, and inspect JSON fields locally.' };
+  }
+  if (/privacy|anonymize|api-key|shared-link|injection/.test(slug)) {
+    return { title: 'Local AI Privacy & PII Redactor', url: '/tools/pii-redactor/', cta: 'Mask emails, phone numbers, API keys, and client names inside your browser before prompting.' };
+  }
+  if (/token|chatgpt-vs-claude|context-limits|chatgpt-projects|chatgpt-search-vs/.test(slug)) {
+    return { title: 'AI Token & API Cost Calculator', url: '/tools/ai-token-cost-estimator/', cta: 'Count prompt tokens live and compare monthly OpenAI, Claude, and Gemini budgets.' };
+  }
+  if (/cron|calendar|time-zone/.test(slug)) {
+    return { title: 'Cron Schedule Verifier', url: '/tools/cron-schedule-verifier/', cta: 'Preview 10 upcoming cron runs and inspect timezone and weekday rules locally.' };
+  }
+  if (/spreadsheet|weighted-average|monthly-totals|csv|rounding|vlookup|sql/.test(slug)) {
+    return { title: 'Weighted Average Audit Workbench', url: '/tools/weighted-price-checker/', cta: 'Independently verify CSV totals, unit sums, and weighted averages client-side.' };
+  }
+  if (/citation|hallucinates|verify-ai-generated|policy-faq|wrong-answers|notebooklm/.test(slug)) {
+    return { title: 'Source Claim Verifier', url: '/tools/claim-checker/', cta: 'Classify supported vs. contradicted claims or export your own TSV audit ledger.' };
+  }
+  if (category === 'prompts') {
+    return { title: 'AI Prompt Builder', url: '/tools/ai-prompt-builder/', cta: 'Compose a clean, boundary-protected prompt and export it as plain text.' };
+  }
+  return { title: 'AI Response Quality Checklist', url: '/tools/ai-response-checklist/', cta: 'Run a six-point accuracy, source, and privacy check before relying on any AI output.' };
+}
+
+const recommendedTool = matchingToolFor(post.data.slug, post.data.category);
 const { Content, headings } = await render(post);
 const category = categories.find(c => c.slug === post.data.category)!;
 const allPosts = await publishedArticles();
 const tagCounts = new Map(post.data.tags.map(tag => [tag, allPosts.filter(p => p.data.tags.includes(tag)).length]));
 const related = relatedArticles(post, allPosts);
-const schema = { '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.publishedDate.toISOString(), dateModified: post.data.updatedDate.toISOString(), author: { '@type': 'Organization', name: post.data.author, url: `${site.url}/editorial-policy/` }, publisher: { '@id': `${site.url}/#organization` }, mainEntityOfPage: new URL(articleUrl(post), site.url).href, ...(visual ? { image: new URL(visual.src, site.url).href } : {}), inLanguage:'en-US' };
+const schema = { '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.publishedDate.toISOString(), dateModified: post.data.updatedDate.toISOString(), author: { '@type': 'Organization', name: post.data.author, url: `${site.url}/editors/` }, publisher: { '@id': `${site.url}/#organization` }, mainEntityOfPage: new URL(articleUrl(post), site.url).href, ...(visual ? { image: new URL(visual.src, site.url).href } : {}), inLanguage:'en-US' };
 ---
 <Base title={post.data.title} description={post.data.description} schema={schema} breadcrumbs={[{name:category.name,url:`/${category.slug}/`},{name:post.data.title,url:articleUrl(post)}]}>
-  <header class="article-heading"><p class="eyebrow mint">/ {category.name} <span class="muted">· {readingTime(post)} min read</span></p><h1>{post.data.title}</h1><p class="lede">{post.data.description}</p><div class="article-meta"><a href="/editorial-policy/">{post.data.author}</a><span>Published <time datetime={post.data.publishedDate.toISOString()}>{displayDate(post.data.publishedDate)}</time></span><span>Updated <time datetime={post.data.updatedDate.toISOString()}>{displayDate(post.data.updatedDate)}</time></span></div><div class="tags">{post.data.tags.map(tag => isUsefulTagArchive(tagCounts.get(tag) ?? 0) ? <a href={`/tags/${tag}/`}>#{tag}</a> : <span>#{tag}</span>)}</div></header>
+  <header class="article-heading"><p class="eyebrow mint">/ {category.name} <span class="muted">· {readingTime(post)} min read</span></p><h1>{post.data.title}</h1><p class="lede">{post.data.description}</p><div class="article-meta"><a href="/editors/">{post.data.author}</a><span>Published <time datetime={post.data.publishedDate.toISOString()}>{displayDate(post.data.publishedDate)}</time></span><span>Updated <time datetime={post.data.updatedDate.toISOString()}>{displayDate(post.data.updatedDate)}</time></span></div><div class="tags">{post.data.tags.map(tag => isUsefulTagArchive(tagCounts.get(tag) ?? 0) ? <a href={`/tags/${tag}/`}>#{tag}</a> : <span>#{tag}</span>)}</div></header>
   {visual && <figure class="article-visual"><img src={visual.src} alt={visual.alt} width="1200" height="460" decoding="async" /><figcaption>{visual.caption}</figcaption></figure>}
-  <div class="reading-layout"><aside class="toc"><details><summary>On this page</summary><nav aria-label="Table of contents"><ol>{headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}<li><a href="#official-sources">References</a></li></ol></nav></details><a class="text-link" href="/tools/ai-response-checklist/">Check an AI answer →</a><a class="text-link" href="/evidence/">Browse original examples →</a></aside>
-  <div><article class="prose" data-pagefind-body><Content /><section class="sources" id="official-sources"><h2>References and source documents</h2><p class="small muted">Open the cited sources to check current details. A topic label derived from the URL is not a verified document title.</p><ul>{post.data.sources.map(source => <li><a href={source.url} rel="noopener noreferrer">{sourceReferenceLabel(source.title, source.url)} ↗</a></li>)}</ul><p class="small">For practice files and recorded checks, visit our <a href="/evidence/">Evidence Library</a>. Each exercise states whether its results are illustrative or observed, and what they establish.</p></section></article><AdSlot /><p class="correction-note">Something unclear or out of date? <a href="/contact/">Suggest a correction.</a></p></div></div>
+  <div class="reading-layout"><aside class="toc"><details><summary>On this page</summary><nav aria-label="Table of contents"><ol>{headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}<li><a href="#official-sources">References</a></li></ol></nav></details><a class="text-link" href={recommendedTool.url}>{recommendedTool.title} →</a><a class="text-link" href="/tools/">All 8 free browser tools →</a><a class="text-link" href="/evidence/">Practice datasets →</a></aside>
+  <div>
+    <aside aria-label="Matching interactive browser tool" style="margin-bottom:1.75rem;padding:1rem 1.2rem;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:var(--surface);">
+      <p class="eyebrow mint" style="margin:0 0 .3rem;">/ matching_browser_tool</p>
+      <p style="margin:0 0 .5rem;"><strong>{recommendedTool.title}:</strong> {recommendedTool.cta}</p>
+      <a class="text-link" href={recommendedTool.url}>Launch {recommendedTool.title} (100% browser-local) ↗</a>
+    </aside>
+    <article class="prose" data-pagefind-body><Content /><section class="sources" id="official-sources"><h2>References and source documents</h2><p class="small muted">Open the cited sources to check current details. A topic label derived from the URL is not a verified document title.</p><ul>{post.data.sources.map(source => <li><a href={source.url} rel="noopener noreferrer">{sourceReferenceLabel(source.title, source.url)} ↗</a></li>)}</ul><p class="small">For practice files and recorded checks, visit our <a href="/evidence/">Evidence Library</a>. Each exercise states whether its results are illustrative or observed, and what they establish.</p></section></article>
+    <aside aria-label="Editorial review note" style="margin-top:2rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);">
+      <p class="small" style="margin:0;"><strong>Reviewed by <a href="/editors/">{post.data.author}</a></strong> · Checked against primary official documentation and paired with GuideHollow's browser-local utilities. <a href="/editorial-policy/">Read our editorial policy</a> or <a href="/contact/">report an update</a>.</p>
+    </aside>
+    <AdSlot />
+    <p class="correction-note">Something unclear or out of date? <a href="/contact/">Suggest a correction.</a></p>
+  </div></div>
   {related.length > 0 && <section class="section"><div class="section-heading"><div><p class="eyebrow mint">/ keep_exploring</p><h2>Related reading</h2></div></div><ArticleList posts={related} /></section>}
 </Base>

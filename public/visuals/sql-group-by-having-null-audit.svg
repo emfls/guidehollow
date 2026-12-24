@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Auditing AI-generated SQL GROUP BY, WHERE vs HAVING, and NULL pitfalls</title>
+<desc id="desc">Four-step SQL review checking pre-aggregation WHERE filters, NULL exclusion in COUNT/AVG, join row fan-out, and date truncation.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="28" font-family="Arial,sans-serif" font-weight="700">Verify AI SQL queries: WHERE vs. HAVING, NULLs, and join fan-out</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">A query that runs without syntax errors can still double-count revenue or drop NULL rows silently.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="64" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Join Fan-Out</text>
+<text x="64" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Check 1-to-many joins</text>
+<text x="64" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Compare row counts</text>
+<text x="64" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">Prevent 2x sums</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="348" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. NULL Traps</text>
+<text x="348" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">COUNT(*) vs COUNT(col)</text>
+<text x="348" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">AVG skips NULLs</text>
+<text x="348" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Use COALESCE clearly</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Filter Order</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">WHERE before GROUP BY</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">HAVING after aggregates</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Keep logic right</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Date Buckets</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Verify UTC vs local</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Test boundary rows</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Trusted query</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Original SQL verification checklist diagram for analysts and developers.</text>
+</svg>

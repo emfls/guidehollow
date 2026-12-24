@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+<title id="title">Preventing VLOOKUP approximate-match and XLOOKUP trim traps in AI formulas</title>
+<desc id="desc">Four-point lookup audit covering missing FALSE flags, trailing spaces, text-vs-number IDs, and #N/A fallback handling.</desc>
+<rect width="1200" height="460" rx="24" fill="#edf6f0"/>
+<text x="52" y="64" fill="#173d34" font-size="28" font-family="Arial,sans-serif" font-weight="700">Audit AI VLOOKUP and XLOOKUP formulas for silent match traps</text>
+<text x="52" y="98" fill="#47675c" font-size="18" font-family="Arial,sans-serif">Omitting FALSE in VLOOKUP silently returns the wrong neighbor row on unsorted tables.</text>
+<rect x="44" y="136" width="258" height="236" rx="14" fill="#194a3b"/>
+<text x="64" y="178" fill="#ecfff4" font-size="20" font-family="Arial,sans-serif" font-weight="700">1. Exact Match</text>
+<text x="64" y="220" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Always pass FALSE/0</text>
+<text x="64" y="250" fill="#e2f4e8" font-size="16" font-family="Arial,sans-serif">Or default XLOOKUP</text>
+<text x="64" y="318" fill="#c7efa8" font-size="15" font-family="Arial,sans-serif" font-weight="700">Stops wrong rows</text>
+<path d="M306 254H324" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="348" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">2. Type &amp; Trim</text>
+<text x="348" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Text '001' != Num 1</text>
+<text x="348" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Strip trailing spaces</text>
+<text x="348" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Clean lookup keys</text>
+<path d="M590 254H608" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="612" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="632" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">3. Lock Ranges</text>
+<text x="632" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Use $A$2:$D$100</text>
+<text x="632" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Avoid shifting refs</text>
+<text x="632" y="318" fill="#245a45" font-size="15" font-family="Arial,sans-serif" font-weight="700">Safe fill-down</text>
+<path d="M874 254H892" stroke="#2a7757" stroke-width="4" stroke-linecap="round"/>
+<rect x="896" y="136" width="258" height="236" rx="14" fill="#ffffff" stroke="#aacbb9" stroke-width="2"/>
+<text x="916" y="178" fill="#245a45" font-size="20" font-family="Arial,sans-serif" font-weight="700">4. Missing IDs</text>
+<text x="916" y="220" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Handle #N/A clearly</text>
+<text x="916" y="250" fill="#304b41" font-size="16" font-family="Arial,sans-serif">Never hide real gaps</text>
+<text x="916" y="318" fill="#9a452b" font-size="15" font-family="Arial,sans-serif" font-weight="700">Audited sheet</text>
+<text x="52" y="424" fill="#557266" font-size="16" font-family="Arial,sans-serif">Original Excel and Google Sheets lookup-formula verification diagram.</text>
+</svg>
